@@ -202,8 +202,6 @@ h1{
 
   <!-- Списък с линкове (когато няма параметър) -->
   <section class="body" id="index" hidden>
-    <p class="to">Лични картички за <b>дуетите</b></p>
-    <p>Всеки изпълнител получава свой линк. Копирай го и го прати лично. Картичката се отваря с неговото име, песен и послание.</p>
     <div class="index" id="rows"></div>
   </section>
 </main>
@@ -363,7 +361,7 @@ function renderPersonal(slug){
 
 function renderIndex(){
   document.title = "Картички за дуетите · Десислава";
-  $("#eyebrow").textContent = "Лични картички";
+  $("#eyebrow").textContent = "Лична покана";
   const base = location.origin + location.pathname;
   $("#rows").innerHTML = Object.entries(ARTISTS).map(([slug, a]) => {
     const url = `${base}?to=${slug}`;
