@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Десислава · Картичка</title>
+<meta name="description" content="Лична картичка с песен за концерта на Десислава">
+<meta name="theme-color" content="#0d0506">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Десислава · Лична покана">
+<meta property="og:description" content="Нашата песен за концерта. Отвори картичката.">
+<meta property="og:image" content="assets/cover.jpg">
+<link rel="icon" type="image/jpeg" href="assets/cover.jpg">
+<link rel="apple-touch-icon" href="assets/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: една вертикална картичка (max 540px) – снимка горе, посвещение, песен, бутон, подпис. */
+:root{
+  --bg:#0d0506;
+  --bg-2:#1a0709;
+  --card:#140708;
+  --line:rgba(231,201,145,.18);
+  --gold:#e7c991;
+  --gold-2:#b8935a;
+  --gold-soft:rgba(231,201,145,.12);
+  --red:#a3121f;
+  --text:#f6eee4;
+  --muted:#a89a8e;
+  /* акцент – сменя се за всеки изпълнител от JS */
+  --accent:#e7c991;
+  --accent-2:#b8935a;
+  --accent-ink:#1c0f07;
+  --glow:rgba(163,18,31,.55);
+  --serif:"Cormorant Garamond","Times New Roman",serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--sans);
+  min-height:100dvh;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:max(20px,env(safe-area-inset-top,0px)) max(28px,env(safe-area-inset-bottom,0px));
+  display:flex;align-items:flex-start;justify-content:center;
+  position:relative;overflow-x:hidden;
+}
+/* мека светлина зад картичката */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(60% 45% at 50% 18%,var(--glow),transparent 70%),
+    radial-gradient(40% 30% at 85% 90%,rgba(231,201,145,.08),transparent 70%),
+    linear-gradient(180deg,var(--bg-2),var(--bg) 60%);
+  transition:background .6s;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Картичка ---------- */
+.card{
+  position:relative;z-index:1;width:100%;max-width:540px;
+  background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05);
+  animation:rise .9s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.hero{position:relative;height:min(58vh,520px);overflow:hidden;background:#2a0a0e}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block;transform:scale(1.02)}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(20,7,8,.25) 0%,rgba(20,7,8,0) 25%,rgba(20,7,8,0) 48%,rgba(20,7,8,.85) 84%,var(--card) 100%);
+}
+.hero-text{position:absolute;left:0;right:0;bottom:0;padding:0 24px 14px;z-index:2;text-align:center}
+.eyebrow{
+  font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--accent);
+  font-weight:600;margin-bottom:8px;padding-left:.42em;
+}
+h1{
+  font-family:var(--serif);font-weight:500;font-size:clamp(40px,12vw,72px);line-height:.95;
+  letter-spacing:.06em;text-transform:uppercase;
+  background:linear-gradient(180deg,#fff6e3 0%,var(--accent) 55%,var(--accent-2) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.rule{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;color:var(--accent-2)}
+.rule::before,.rule::after{content:"";height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--accent-2))}
+.rule::after{transform:scaleX(-1)}
+.rule span{font-size:9px}
+
+.body{padding:18px 26px 30px;text-align:center;display:flex;flex-direction:column;gap:18px}
+.to{
+  font-family:var(--serif);font-style:italic;font-size:clamp(26px,7vw,34px);line-height:1.15;color:var(--text);
+  text-wrap:balance;
+}
+.to b{font-style:normal;font-weight:600;color:var(--accent)}
+.msg{
+  font-size:15.5px;line-height:1.65;color:var(--muted);max-width:40ch;margin:0 auto;text-wrap:pretty;
+}
+.msg strong{color:var(--text);font-weight:600}
+
+/* песента */
+.song{
+  border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));
+  display:flex;flex-direction:column;gap:12px;
+}
+.song + .song{margin-top:-6px}
+.song-label{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--accent-2);font-weight:600;padding-left:.34em}
+.song-title{font-family:var(--serif);font-weight:600;font-size:clamp(30px,8vw,40px);line-height:1.05;color:var(--text);text-wrap:balance}
+.song-title::before{content:"„"}.song-title::after{content:"“"}
+.song-sub{font-size:13px;color:var(--muted);letter-spacing:.04em}
+.song-sub span{color:var(--accent)}
+
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;height:50px;padding:0 24px;border-radius:999px;
+  font-weight:700;font-size:14px;letter-spacing:.04em;text-decoration:none;white-space:nowrap;
+  transition:transform .15s,box-shadow .2s;
+}
+.btn svg{width:17px;height:17px;flex:none}
+.btn:active{transform:scale(.97)}
+.btn-primary{
+  color:var(--accent-ink);
+  background:linear-gradient(180deg,#fff2d6,var(--accent) 45%,var(--accent-2));
+  box-shadow:0 10px 28px color-mix(in srgb,var(--accent) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.btn-primary:hover{box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 42%,transparent)}
+.btn-ghost{
+  color:var(--text);border:1px solid var(--line);background:rgba(255,255,255,.03);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+.btn-ghost.playing .ic-play{display:none}
+.btn-ghost:not(.playing) .ic-pause{display:none}
+.hint{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* подпис */
+.sign{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px}
+.sign small{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);padding-left:.3em}
+.sign .name{
+  font-family:var(--serif);font-style:italic;font-weight:600;font-size:38px;line-height:1;
+  background:linear-gradient(180deg,#fff6e3,var(--accent) 60%,var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.concert{font-size:13px;color:var(--muted);letter-spacing:.06em}
+.concert b{color:var(--text);font-weight:600}
+
+/* ---------- Списък за организатора (без параметър) ---------- */
+.index{display:flex;flex-direction:column;gap:10px;text-align:left}
+.index p{font-size:14px;color:var(--muted);line-height:1.55;text-align:center}
+.row{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;
+  background:rgba(255,255,255,.025);
+}
+.row .dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--sw);box-shadow:0 0 0 3px color-mix(in srgb,var(--sw) 25%,transparent)}
+.row .who{flex:1;min-width:0}
+.row .who b{display:block;font-size:15px;font-weight:600}
+.row .who span{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .mini{
+  flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--text);background:rgba(255,255,255,.03);
+}
+.row .mini:hover{background:rgba(255,255,255,.07)}
+.row .mini.done{color:var(--accent);border-color:var(--accent-2)}
+
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+@media (max-width:420px){
+  .body{padding:16px 18px 26px}
+  .hero{height:min(52vh,440px)}
+  .row{flex-wrap:wrap}.row .who{flex-basis:100%}
+}
+</style>
+</head>
+<body>
+
+<main class="card" id="card">
+  <div class="hero">
+    <img src="assets/desislava.jpg" alt="Десислава" width="1000" height="1488">
+    <div class="hero-text">
+      <div class="eyebrow" id="eyebrow">Лична покана</div>
+      <h1>Десислава</h1>
+      <div class="rule"><span>◆</span></div>
+    </div>
+  </div>
+
+  <!-- Картичка за изпълнител -->
+  <section class="body" id="personal" hidden>
+    <p class="to" id="to"></p>
+    <p class="msg" id="msg"></p>
+    <div id="songs"></div>
+    <p class="hint">Отваря се като MP3 от Google Drive. На телефон натисни „Изтегли“ и файлът остава в „Файлове“/„Изтегляния“.</p>
+    <div class="sign">
+      <small>С обич</small>
+      <div class="name">Десислава</div>
+      <div class="concert" id="concert" hidden></div>
+    </div>
+  </section>
+
+  <!-- Списък с линкове (когато няма параметър) -->
+  <section class="body" id="index" hidden>
+    <p class="to">Лични картички за <b>дуетите</b></p>
+    <p>Всеки изпълнител получава свой линк. Копирай го и го прати лично. Картичката се отваря с неговото име, песен и послание.</p>
+    <div class="index" id="rows"></div>
+  </section>
+</main>
+
+<audio id="audio" preload="none"></audio>
+
+<script>
+/* ===== Настройки ===== */
+const CONCERT = {
+  // Попълни, ако искаш да се показва под подписа. Празно = скрито.
+  date: "",
+  venue: ""
+};
+
+const SIGNATURE = "Десислава";
+
+// Базов текст, общ за всички. {name} се заменя с името.
+const BASE_MSG = "Благодаря ти, че ще бъдеш част от концерта ми. Тази песен е нашата. Изтегли я, припомни си я и до скоро на сцената.";
+
+/* ===== Изпълнители =====
+   slug  → това се пише в линка: ?to=toni  (работи и #toni)
+   hue   → цветът на картичката за този човек
+   songs → id от Google Drive + заглавие
+*/
+const ARTISTS = {
+  toni: {
+    name: "Тони Стораро", voc: "Тони",
+    accent: "#e7c991", accent2: "#b8935a", glow: "rgba(163,18,31,.55)",
+    songs: [{ id: "15j5bsBAFxNe3RHnXU742Exq8zhbQn-an", title: "Замълчи", file: "11. Toni Storaro - Zamulchi.mp3" }]
+  },
+  fiki: {
+    name: "Фики Стораро", voc: "Фики",
+    accent: "#f2a65a", accent2: "#b86a2a", glow: "rgba(184,90,30,.5)",
+    songs: [{ id: "11jdhzPpePyNiTzptwAUKh3bfUfWiZAje", title: "Много шум", file: "16. Fiki - mnogo shum.mp3" }]
+  },
+  ivana: {
+    name: "Ивана", voc: "Ивана",
+    accent: "#f0a3b5", accent2: "#b85a74", glow: "rgba(170,40,80,.5)",
+    songs: [{ id: "1J9QbacphZa_zj3wOCUy8X3xS3W32m3sA", title: "Жадни за любов", file: "6. Ivana - Jadni za lubov.mp3" }]
+  },
+  djena: {
+    name: "Джена", voc: "Джена",
+    accent: "#e58ad8", accent2: "#9c4a92", glow: "rgba(140,40,130,.5)",
+    songs: [{ id: "1shV-BdNYnH6OxyXLuAMlfAC_bTee45dT", title: "Празнуваш", file: "15. Djena - Praznuvash.mp3" }]
+  },
+  galena: {
+    name: "Галена", voc: "Галена",
+    accent: "#e76b7a", accent2: "#a3121f", glow: "rgba(163,18,31,.65)",
+    songs: [{ id: "1pDFYPcioSlO4kxZykOKWR_kHFW5RK03s", title: "В твоите очи", file: "28. Galena - v tvoite ochi.mp3" }]
+  },
+  ruslan: {
+    name: "Руслан Мъйнов", voc: "Руслан",
+    accent: "#c9d4e8", accent2: "#6f7fa3", glow: "rgba(60,80,140,.5)",
+    songs: [{ id: "1uY0uy86imp4bv7cjyH852u-XGvoMDZ0G", title: "Мила моя", file: "30. Ruslan - Mila moq.mp3" }]
+  },
+  galin: {
+    name: "Галин", voc: "Галин",
+    accent: "#8fd9b6", accent2: "#3d8f68", glow: "rgba(30,110,80,.5)",
+    songs: [{ id: "1D0pxfaewz49FeoF7kYiCSQJ3SkTs_N0X", title: "Нека да е тайно", file: "26. Galin - Neka da e taino.mp3" }]
+  },
+  djordan: {
+    name: "Джордан", voc: "Джордан",
+    accent: "#b9a6f0", accent2: "#6d55b8", glow: "rgba(90,60,160,.5)",
+    songs: [
+      { id: "1cDeCBP85bKrc_URUtbU327EIruW7pm-G", title: "Ангелите плачат", file: "22. Djordan Angelite plachat.mp3" },
+      { id: "1Kxlstng-rAFWdZwLcl2QbIWs5z3NP7Qg", title: "Както преди", file: "23. Djordan Kakto Predi.mp3" }
+    ]
+  }
+};
+
+// Приемаме и кирилица / различни изписвания в линка
+const ALIASES = {
+  "тони":"toni","тони стораро":"toni","storaro":"toni",
+  "фики":"fiki","фики стораро":"fiki",
+  "ивана":"ivana",
+  "джена":"djena","jena":"djena","dzhena":"djena",
+  "галена":"galena",
+  "руслан":"ruslan","руслан мъйнов":"ruslan","maynov":"ruslan",
+  "галин":"galin",
+  "джордан":"djordan","jordan":"djordan","dzhordan":"djordan"
+};
+
+/* ===== Помощни ===== */
+const dl = id => `https://drive.google.com/uc?export=download&id=${id}`;
+const view = id => `https://drive.google.com/file/d/${id}/view`;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function resolveSlug(){
+  const q = new URLSearchParams(location.search);
+  let raw = q.get("to") || q.get("za") || q.get("for") || location.hash.replace(/^#/, "") || "";
+  try { raw = decodeURIComponent(raw); } catch(e){}
+  raw = raw.trim().toLowerCase();
+  if (!raw) return null;
+  if (ARTISTS[raw]) return raw;
+  if (ALIASES[raw]) return ALIASES[raw];
+  // частично съвпадение (напр. ?to=Toni Storaro)
+  for (const [k, v] of Object.entries(ALIASES)) if (raw.includes(k)) return v;
+  for (const k of Object.keys(ARTISTS)) if (raw.includes(k)) return k;
+  return null;
+}
+
+function applyTheme(a){
+  const r = document.documentElement.style;
+  r.setProperty("--accent", a.accent);
+  r.setProperty("--accent-2", a.accent2);
+  r.setProperty("--glow", a.glow);
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute("content", "#0d0506");
+}
+
+const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>';
+const ICON_PLAY = '<svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+
+function renderPersonal(slug){
+  const a = ARTISTS[slug];
+  applyTheme(a);
+  document.title = `За ${a.name} · Десислава`;
+  $("#eyebrow").textContent = a.songs.length > 1 ? "Нашите песни за концерта" : "Нашата песен за концерта";
+  $("#to").innerHTML = `За <b>${esc(a.voc)}</b>`;
+  $("#msg").textContent = BASE_MSG;
+
+  $("#songs").innerHTML = a.songs.map((s, i) => `
+    <div class="song">
+      <div class="song-label">${a.songs.length > 1 ? "Песен " + (i + 1) : "Дует"}</div>
+      <div class="song-title">${esc(s.title)}</div>
+      <div class="song-sub"><span>Десислава</span> &amp; <span>${esc(a.name)}</span></div>
+      <div class="actions">
+        <a class="btn btn-primary" href="${dl(s.id)}" download="${esc(s.file)}">${ICON_DL}Изтегли MP3</a>
+        <button class="btn btn-ghost" type="button" data-src="${dl(s.id)}" data-view="${view(s.id)}" aria-label="Пусни ${esc(s.title)}">${ICON_PLAY}<span>Слушай</span></button>
+      </div>
+    </div>`).join("");
+
+  if (CONCERT.date || CONCERT.venue){
+    const c = $("#concert");
+    c.innerHTML = [CONCERT.date && `<b>${esc(CONCERT.date)}</b>`, CONCERT.venue && esc(CONCERT.venue)].filter(Boolean).join(" · ");
+    c.hidden = false;
+  }
+  $("#personal").hidden = false;
+
+  // вграден плеър, с резервен вариант – отваря Drive, ако браузърът не може да пусне файла
+  const audio = $("#audio");
+  let current = null;
+  document.querySelectorAll(".btn-ghost").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (current === btn && !audio.paused){ audio.pause(); return; }
+      document.querySelectorAll(".btn-ghost").forEach(b => b.classList.remove("playing"));
+      current = btn;
+      audio.src = btn.dataset.src;
+      audio.play().then(() => btn.classList.add("playing")).catch(() => { window.open(btn.dataset.view, "_blank"); });
+    });
+  });
+  audio.addEventListener("pause", () => current && current.classList.remove("playing"));
+  audio.addEventListener("ended", () => current && current.classList.remove("playing"));
+  audio.addEventListener("error", () => { if (current){ current.classList.remove("playing"); window.open(current.dataset.view, "_blank"); } });
+}
+
+function renderIndex(){
+  document.title = "Картички за дуетите · Десислава";
+  $("#eyebrow").textContent = "Лични картички";
+  const base = location.origin + location.pathname;
+  $("#rows").innerHTML = Object.entries(ARTISTS).map(([slug, a]) => {
+    const url = `${base}?to=${slug}`;
+    return `<div class="row" style="--sw:${a.accent}">
+      <span class="dot"></span>
+      <div class="who"><b>${esc(a.name)}</b><span>${a.songs.map(s => "„" + esc(s.title) + "“").join(", ")}</span></div>
+      <a class="mini" href="?to=${slug}">Отвори</a>
+      <button class="mini" type="button" data-url="${esc(url)}">Копирай линк</button>
+    </div>`;
+  }).join("");
+  $("#index").hidden = false;
+  document.querySelectorAll(".mini[data-url]").forEach(b => b.addEventListener("click", async () => {
+    const u = b.dataset.url;
+    try { await navigator.clipboard.writeText(u); }
+    catch(e){ window.prompt("Копирай линка:", u); }
+    b.textContent = "Копирано ✓"; b.classList.add("done");
+    setTimeout(() => { b.textContent = "Копирай линк"; b.classList.remove("done"); }, 1800);
+  }));
+}
+
+const slug = resolveSlug();
+if (slug) renderPersonal(slug); else renderIndex();
+window.addEventListener("hashchange", () => location.reload());
+</script>
+</body>
+</html>
